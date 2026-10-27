@@ -1,6 +1,8 @@
 # Built and downloaded folders
 node_modules
 target
+bundles
+generated
 
 # Intellij Idea
 .idea
@@ -8,6 +10,8 @@ target
 
 # Eclipse
 .project
+
+.DS_Store
 
 # Browser drivers for local integration tests
 drivers/

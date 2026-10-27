@@ -5,53 +5,32 @@
 
     <groupId>org.vaadin.addons.antlerflow</groupId>
     <artifactId>antler-tour</artifactId>
-
-    <!-- Add-on version number. Snapshot is good for development,
-    but when publishing, make sure to use semantic version number like '1.0.0'.
-    See https://semver.org/ -->
-    <version>1.1.0</version>
-
-    <!-- Change this. The name is used when you publish to Vaadin Directory.
-    Make sure to use a unique name by first searching at https://vaadin.com/directory -->
+    <version>1.1.1</version>
     <name>Antler Tour</name>
     <description>Integration of Guided Tour for Vaadin platform</description>
 
     <properties>
-
-        <!-- This is the Vaadin version your addon is built for.
-        Choose the oldest version you plan to support.
-        More about Vaadin versions at https://vaadin.com/roadmap#support -->
-        <vaadin.version>24.0.0</vaadin.version>
-
-        <!-- Java version your add-on supports.
-        This should align with the Vaadin version.
-        E.g. Java 11 for Vaadin 23 and Java 8 for Vaadin 14. -->
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <vaadin.version>25.3.4</vaadin.version>
+        <gson.version>2.13.2</gson.version>
+        <lombok.version>1.18.48</lombok.version>
+        <vaadin.addon.license>Apache License 2.0</vaadin.addon.license>
+        <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-        <jetty.version>12.0.15</jetty.version>
-
         <!-- Vaadin add-on metadata -->
-        <vaadin.addon.owner>Khanh Nguyen</vaadin.addon.owner>
+        <vaadin.addon.owner>Antler Flow</vaadin.addon.owner>
         <vaadin.addon.license>Apache License 2.0</vaadin.addon.license>
         <vaadin.addon.name>${project.name}</vaadin.addon.name>
         <vaadin.addon.jar>${project.build.finalName}.${project.packaging}</vaadin.addon.jar>
         <vaadin.addon.version>${project.version}</vaadin.addon.version>
-        <gson.version>2.13.2</gson.version>
-        <lombok.version>1.18.42</lombok.version>
     </properties>
+
     <organization>
-        <!-- Name of the add-on author and URL.
-        Update these to match your own name and website. -->
         <name>Antler Flow</name>
-        <url>https://vaadin.com/directory</url>
     </organization>
     <licenses>
         <license>
-            <!-- The license of this add-on.
-            We recommend to use the same Apache 2 open source license like Vaadin itself. -->
             <name>Apache 2</name>
             <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
             <distribution>repo</distribution>
@@ -66,105 +45,114 @@
                 <scope>import</scope>
                 <version>${vaadin.version}</version>
             </dependency>
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>6.0.1</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
         </dependencies>
     </dependencyManagement>
-
-    <repositories>
-        <repository>
-            <id>central</id>
-            <url>https://repo.maven.apache.org/maven2</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-        <repository>
-            <id>Vaadin Directory</id>
-            <url>https://maven.vaadin.com/vaadin-addons</url>
-        </repository>
-        <!-- Repository needed for prerelease versions of Vaadin -->
-        <repository>
-            <id>Vaadin prereleases</id>
-            <url>https://maven.vaadin.com/vaadin-prereleases</url>
-        </repository>
-    </repositories>
-
-    <pluginRepositories>
-        <pluginRepository>
-            <id>central</id>
-            <url>https://repo.maven.apache.org/maven2</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </pluginRepository>
-        <!-- Repository needed for prerelease versions of Vaadin -->
-        <pluginRepository>
-            <id>Vaadin prereleases</id>
-            <url>https://maven.vaadin.com/vaadin-prereleases</url>
-        </pluginRepository>
-    </pluginRepositories>
 
     <dependencies>
         <dependency>
             <groupId>com.vaadin</groupId>
-            <!-- Try to keep transitive dependencies in add-ons to minimum.
-                 Usually flow-server is enough, but if you extend an existing
-                 component, add that directly as well or change to
-                 vaadin/vaadin-core (worse option)
-            -->
             <artifactId>flow-server</artifactId>
         </dependency>
-        <!-- Shouldn't be needed, probably a bug the flow-client is not brought in via flow-server-->
-        <dependency>
-            <groupId>com.vaadin</groupId>
-            <artifactId>flow-client</artifactId>
-            <scope>provided</scope>
-        </dependency>
+
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>${gson.version}</version>
             <scope>compile</scope>
         </dependency>
+
         <dependency>
             <groupId>com.vaadin</groupId>
-            <!-- Other components are probably handy when building test views -->
-            <!-- Replace artifactId with vaadin to use commercial components -->
             <artifactId>vaadin-core</artifactId>
             <scope>test</scope>
-            <!-- If addon uses the vaadin dependency change scope from test to provided -->
-            <!-- <scope>provided</scope> -->
         </dependency>
+
         <dependency>
-            <groupId>jakarta.servlet</groupId>
-            <artifactId>jakarta.servlet-api</artifactId>
-            <version>5.0.0</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-simple</artifactId>
+            <groupId>com.vaadin</groupId>
+            <artifactId>vaadin-dev</artifactId>
             <scope>test</scope>
         </dependency>
+
         <dependency>
             <groupId>com.vaadin</groupId>
             <artifactId>vaadin-testbench</artifactId>
             <scope>test</scope>
         </dependency>
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
             <scope>provided</scope>
         </dependency>
+
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.vaadin</groupId>
+            <artifactId>vaadin-testbench-junit6</artifactId>
+            <scope>test</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.20.0</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
+        <!-- Define all plugin versions. Plugins are configured in profiles. -->
+        <pluginManagement>
+            <plugins>
+                <!-- Use newer assembly plugin. 2.x has some problems. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-assembly-plugin</artifactId>
+                    <version>3.7.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.vaadin</groupId>
+                    <artifactId>vaadin-maven-plugin</artifactId>
+                    <version>${vaadin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.eclipse.jetty.ee11</groupId>
+                    <artifactId>jetty-ee11-maven-plugin</artifactId>
+                    <version>12.1.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <!-- If no goal is specified, we run local jetty -->
         <defaultGoal>jetty:run</defaultGoal>
+
+        <!-- Configure default build plugins -->
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
@@ -177,7 +165,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>3.1.2</version>
                 <configuration>
                     <archive>
                         <index>true</index>
@@ -186,13 +173,7 @@
                             <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                         </manifest>
                         <manifestEntries>
-                            <!-- Package format version - do not change these.
-                                    Instead edit the properties in the beginning of pom.xml -->
                             <Vaadin-Package-Version>1</Vaadin-Package-Version>
-                            <Implementation-Title>${vaadin.addon.name}</Implementation-Title>
-                            <Implementation-Vendor>${vaadin.addon.owner}</Implementation-Vendor>
-                            <Implementation-Version>${vaadin.addon.version}</Implementation-Version>
-                            <Vaadin-License-Title>${vaadin.addon.license}</Vaadin-License-Title>
                         </manifestEntries>
                     </archive>
                 </configuration>
@@ -200,7 +181,10 @@
             <plugin>
                 <groupId>com.vaadin</groupId>
                 <artifactId>vaadin-maven-plugin</artifactId>
-                <version>${vaadin.version}</version>
+                <configuration>
+                    <pnpmEnable>false</pnpmEnable>
+                    <requireHomeNodeExec>true</requireHomeNodeExec>
+                </configuration>
                 <executions>
                     <execution>
                         <goals>
@@ -210,15 +194,15 @@
                 </executions>
             </plugin>
             <plugin>
-                <groupId>org.eclipse.jetty.ee10</groupId>
-                <artifactId>jetty-ee10-maven-plugin</artifactId>
-                <version>${jetty.version}</version>
+                <groupId>org.eclipse.jetty.ee11</groupId>
+                <artifactId>jetty-ee11-maven-plugin</artifactId>
                 <configuration>
+                    <httpConnector>
+                        <port>8080</port>
+                    </httpConnector>
                     <scan>3</scan>
-                    <!-- Use test scope because the UI/demo classes are in
-                            the test package. -->
+                    <!-- Use test scope because the UI/demo classes are in the test package. -->
                     <useTestScope>true</useTestScope>
-                    <useProvidedScope>true</useProvidedScope>
                     <supportedPackagings>
                         <supportedPackaging>jar</supportedPackaging>
                     </supportedPackagings>
@@ -227,38 +211,22 @@
         </plugins>
     </build>
 
+    <!-- Plugin configuration for different profiles -->
+
     <profiles>
+
+        <!-- Build profile for Vaadin Directory compatible package -->
         <profile>
             <id>directory</id>
             <build>
                 <plugins>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-assembly-plugin</artifactId>
-                        <version>3.4.2</version>
-                        <configuration>
-                            <appendAssemblyId>false</appendAssemblyId>
-                            <descriptors>
-                                <descriptor>src/assembly/assembly.xml</descriptor>
-                            </descriptors>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <goals>
-                                    <goal>single</goal>
-                                </goals>
-                                <phase>install</phase>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-source-plugin</artifactId>
-                        <version>3.2.1</version>
                         <executions>
                             <execution>
                                 <id>attach-sources</id>
-                                <phase>verify</phase>
+                                <phase>prepare-package</phase>
                                 <goals>
                                     <goal>jar-no-fork</goal>
                                 </goals>
@@ -268,11 +236,10 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-javadoc-plugin</artifactId>
-                        <version>3.0.1</version>
                         <executions>
                             <execution>
                                 <id>attach-javadocs</id>
-                                <phase>verify</phase>
+                                <phase>prepare-package</phase>
                                 <goals>
                                     <goal>jar</goal>
                                 </goals>
@@ -287,47 +254,38 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-jar-plugin</artifactId>
-                        <version>3.3.0</version>
                         <configuration>
-                            <!-- Generated file that shouldn't be included in add-ons -->
                             <excludes>
+                                <!-- Generated file that shouldn't be included in add-ons -->
                                 <exclude>META-INF/VAADIN/config/flow-build-info.json</exclude>
+                                <!-- Compiled frontend stuff that shouldn't be in add-ons -->
+                                <exclude>META-INF/VAADIN/webapp/**/*</exclude>
                             </excludes>
                         </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-assembly-plugin</artifactId>
+                        <configuration>
+                            <appendAssemblyId>false</appendAssemblyId>
+                            <descriptors>
+                                <descriptor>src/main/assembly/assembly.xml</descriptor>
+                            </descriptors>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>single</goal>
+                                </goals>
+                                <phase>package</phase>
+                            </execution>
+                        </executions>
                     </plugin>
                 </plugins>
             </build>
         </profile>
 
-        <!-- Run (demo) in production mode-->
-        <profile>
-            <id>production</id>
-            <dependencies>
-                <dependency>
-                    <groupId>com.vaadin</groupId>
-                    <artifactId>vaadin-core</artifactId>
-                    <scope>runtime</scope>
-                </dependency>
-            </dependencies>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>com.vaadin</groupId>
-                        <artifactId>vaadin-maven-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <goals>
-                                    <goal>build-frontend</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                        <configuration>
-                            <optimizeBundle>false</optimizeBundle>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
+        <!-- Integration test profile -->
 
         <profile>
             <id>it</id>
@@ -336,25 +294,28 @@
                     <plugin>
                         <groupId>org.eclipse.jetty.ee10</groupId>
                         <artifactId>jetty-ee10-maven-plugin</artifactId>
-                        <version>${jetty.version}</version>
                         <configuration>
+                            <httpConnector>
+                                <port>8099</port>
+                            </httpConnector>
+                            <useTestScope>true</useTestScope>
+                            <stopKey>stop-it</stopKey>
+                            <stopPort>8098</stopPort>
                             <scan>0</scan>
                             <supportedPackagings>
                                 <supportedPackaging>jar</supportedPackaging>
                             </supportedPackagings>
-                            <stopKey>${project.artifactId}</stopKey>
-                            <stopPort>8081</stopPort>
                         </configuration>
                         <executions>
                             <execution>
-                                <id>start-jetty</id>
+                                <id>start-jetty-it</id>
                                 <phase>pre-integration-test</phase>
                                 <goals>
                                     <goal>start</goal>
                                 </goals>
                             </execution>
                             <execution>
-                                <id>stop-jetty</id>
+                                <id>stop-jetty-it</id>
                                 <phase>post-integration-test</phase>
                                 <goals>
                                     <goal>stop</goal>
@@ -365,7 +326,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-failsafe-plugin</artifactId>
-                        <version>2.22.2</version>
                         <executions>
                             <execution>
                                 <goals>
@@ -380,13 +340,12 @@
                         </configuration>
                     </plugin>
                     <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-resources-plugin</artifactId>
-                        <version>3.3.0</version>
                         <executions>
                             <execution>
-                                <!-- Since the view class is defined in test, after compilation
-                                copy it to the runtime classpath to ensure it gets visited by
-                                  vaadin-maven-plugin -->
+                                <!-- Since the view class is defined in test, after compilation copy
+                                    it to the runtime classpath to ensure it gets visited by vaadin-maven-plugin -->
                                 <id>copy-test-to-classes</id>
                                 <phase>process-test-classes</phase>
                                 <goals>

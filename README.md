@@ -18,7 +18,7 @@ This project provides a flexible and powerful guided tour (onboarding) integrati
 
 ### Prerequisites
 - Java 17+
-- Vaadin 24+
+- Vaadin 25+
 
 Add the following dependency to your `pom.xml`:
 ```xml

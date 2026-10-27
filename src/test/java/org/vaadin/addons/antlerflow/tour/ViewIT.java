@@ -1,11 +1,12 @@
 package org.vaadin.addons.antlerflow.tour;
 
+import com.vaadin.testbench.BrowserTestBase;
 import org.junit.Assert;
 import org.junit.Test;
 
 import com.vaadin.testbench.TestBenchElement;
 
-public class ViewIT extends AbstractViewTest {
+public class ViewIT extends BrowserTestBase {
 
     @Test
     public void componentWorks() {
